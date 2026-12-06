@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.content {
+    width: 100%;
+    max-width: 750px;
+}
+
+h1 {
+    font-size: clamp(10px, 8vw, 35px);
+    color: #f5d6d6;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+h2 {
+    color: #eab5c0;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #eab5c0;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #e1d6d6;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.small {
+    color: #e6b8b8;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 25px;
+    background: #8b152e;
+    border: 1px solid #e4a0ae;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 12px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #c22c4c;
+    transform: scale(1.05);
+}
+
+#intro {
+    background: radial-gradient(circle, #350a16, #080808 70%);
+}
+
+#birthday, #finalPage {
+    display: none;
+}
+
+#birthday {
+    background: linear-gradient(#120609, #080808);
+}
+
+#finalPage {
+    background: radial-gradient(circle, #480d21, #080808 75%);
+}
+
+.heart {
+    font-size: 50px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.section {
+    margin: 65px 0;
+    padding: 30px 15px;
+    border-top: 1px solid #542330;
+}
+
+.letter {
+    margin-top: 35px;
+    border: 1px solid #6f2838;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.03);
+}
+
+.memory-box {
+    background: #f5eee9;
+    padding: 15px 15px 25px;
+    margin: 35px auto;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 4px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.5);
+    transition: .4s;
+}
+
+.memory-box:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.memory-box:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.memory-box:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.memory-photo {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-box p {
+    color: #522c35;
+    font-size: 19px;
+    margin-top: 18px;
+    font-style: italic;
+}
+
+.reason {
+    border: 1px solid #743243;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    background: #160a0d;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reason:hover {
+    background: #32101c;
+}
+
+.reason-text {
+    display: none;
+    color: #f4c3cf;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+.gift {
+    width: 180px;
+    height: 180px;
+    margin: 30px auto;
+    background: #8b152e;
+    border: 3px solid #eab5c0;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    cursor: pointer;
+    transition: .4s;
+    animation: giftPulse 2s infinite;
+}
+
+@keyframes giftPulse {
+    50% { box-shadow: 0 0 25px #a32a48; }
+}
+
+.gift:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+#giftMessage, #heartMessage, #futureMessage {
+    display: none;
+    margin-top: 25px;
+    color: #ffc6d0;
+    font-style: italic;
+}
+
+.timeline-item {
+    border-left: 2px solid #9b455a;
+    text-align: left;
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 500px;
+}
+
+.timeline-item h3 {
+    color: #f0b9c6;
+}
+
+.read-card {
+    background: #1a0a10;
+    border: 1px solid #743243;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.read-content {
+    display: none;
+    margin-top: 20px;
+    color: #e9bdc8;
+    line-height: 1.9;
+}
+
+#musicButton {
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
+    z-index: 20;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    background: #8b152e;
+    box-shadow: 0 0 15px #6c1830;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+#finalPage p {
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #87666b;
+}
+
+@media(max-width:480px) {
+    .memory-box {
+        max-width: 300px;
+    }
+
+    .memory-photo {
+        height: 280px;
+    }
+
+    .letter {
+        padding: 20px;
+    }
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media screen and (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+        font-size: 16px;
+    }
+
+    .screen {
+        min-height: 100svh;
+        padding: 25px 16px;
+        align-items: center;
+    }
+
+    .content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(32px, 9vw, 45px);
+        line-height: 1.3;
+        margin: 20px 0;
+    }
+
+    h2 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+        overflow-wrap: break-word;
+    }
+
+    .small {
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 14px 22px;
+        font-size: 15px;
+        margin: 12px 5px;
+    }
+
+    .letter {
+        padding: 20px 16px;
+        margin-top: 25px;
+        border-radius: 15px;
+    }
+
+    .letter h2 {
+        font-size: 26px;
+    }
+
+    .section {
+        margin: 40px 0;
+        padding: 30px 5px;
+    }
+
+    .memories {
+        margin-top: 35px;
+    }
+
+    .memory-box {
+        width: 92%;
+        max-width: 330px;
+        padding: 12px 12px 22px;
+        margin: 30px auto;
+    }
+
+    .memory-photo {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .memory-box p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .reason {
+        padding: 18px 12px;
+        margin: 15px 0;
+    }
+
+    .reason p {
+        font-size: 15px;
+    }
+
+    .read-card {
+        padding: 15px 10px;
+    }
+
+    .read-card button {
+        width: 90%;
+    }
+
+    .timeline-item {
+        padding: 15px;
+        margin: 25px 10px;
+    }
+
+    .gift {
+        width: 145px;
+        height: 145px;
+        font-size: 60px;
+    }
+
+    #musicButton {
+        width: 48px;
+        height: 48px;
+        bottom: 15px;
+        right: 12px;
+        margin: 0;
+    }
+
+    footer {
+        font-size: 14px;
+        padding: 20px;
+    }
+
+}
+
+/* SMALLER MOBILE SCREENS */
+
+@media screen and (max-width: 380px) {
+
+    h1 {
+        font-size: 31px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .memory-photo {
+        height: 260px;
+    }
+
+    .letter {
+        padding: 16px 12px;
+    }
+
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media screen and (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+        font-size: 16px;
+    }
+
+    .screen {
+        min-height: 100svh;
+        padding: 25px 16px;
+        align-items: center;
+    }
+
+    .content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(32px, 9vw, 45px);
+        line-height: 1.3;
+        margin: 20px 0;
+    }
+
+    h2 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+        overflow-wrap: break-word;
+    }
+
+    .small {
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 14px 22px;
+        font-size: 15px;
+        margin: 12px 5px;
+    }
+
+    .letter {
+        padding: 20px 16px;
+        margin-top: 25px;
+        border-radius: 15px;
+    }
+
+    .letter h2 {
+        font-size: 26px;
+    }
+
+    .section {
+        margin: 40px 0;
+        padding: 30px 5px;
+    }
+
+    .memories {
+        margin-top: 35px;
+    }
+
+    .memory-box {
+        width: 92%;
+        max-width: 330px;
+        padding: 12px 12px 22px;
+        margin: 30px auto;
+    }
+
+    .memory-photo {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .memory-box p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .reason {
+        padding: 18px 12px;
+        margin: 15px 0;
+    }
+
+    .reason p {
+        font-size: 15px;
+    }
+
+    .read-card {
+        padding: 15px 10px;
+    }
+
+    .read-card button {
+        width: 90%;
+    }
+
+    .timeline-item {
+        padding: 15px;
+        margin: 25px 10px;
+    }
+
+    .gift {
+        width: 145px;
+        height: 145px;
+        font-size: 60px;
+    }
+
+    #musicButton {
+        width: 48px;
+        height: 48px;
+        bottom: 15px;
+        right: 12px;
+        margin: 0;
+    }
+
+    footer {
+        font-size: 14px;
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    h1 {
+        font-size: 31px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .memory-photo {
+        height: 260px;
+    }
+
+    .letter {
+        padding: 16px 12px;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<section class="screen" id="intro">
+    <div class="content">
+
+        <div class="heart">♥</div>
+
+        <div class="small">A LITTLE SURPRISE FOR YOU</div>
+
+        <h1>Heyy mama...🖤</h1>
+        <p>
+            I have something special for you.
+            It's not something you can hold,
+            but something I made with all my heart.
+        </p>
+
+        <button onclick="openSurprise()">
+            Open Your Surprise ♥
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="screen" id="birthday">
+
+<div class="content">
+
+    <div class="heart">♥</div>
+
+    <div class="small">TODAY IS ALL ABOUT YOU</div>
+
+    <h1>HAPPY BIRTHDAY MAMA!🖤🫂💎!</h1>
+
+    <p>
+        If I could gift you one thing in this world,
+        it would be the ability to see yourself
+        through my eyes. 
+    </p>
+
+
+    <!-- LOVE LETTER --> 
+
+    <div class="letter">
+
+        <h2>A letter for my special person....</h2>
+
+        <p>
+            Happy birthday to the person who holds
+            such a special place in my heart💕
+
+            I don't know if words can ever completely
+            explain how much you mean to me😘
+
+            En life la enaku kedacha oru periya gift da nee..💘
+            Ne sollura mathiri nee ketavan dha da aana enaku pidicha ketan
+            ya unna enaku ivalo pidichuchu nu theriyala, but un pidicha 
+            alavuku yarauhh pidakala inium pidikathu....🥹😽 Unaku ena prblm ena kastam happiness naalum unkuda na irupan da atha neyabagam vachuko... 🤗un vidu neeyea poga sonnalu na pogamatan.. 😚
+            Ena enamo panni mathita da nee...🫨😺 enaku inaki una pidikum, nalaki apdingura oru day enaki mudiutho andur varai mattu illa athuku aprm mu una pidikum...😍😉 2024 la ithea day anaki dha da first unketta pessuna mama ponna intha 2026 la irunthu un pondati yaa pesuvan...😎☺️ una neriya torture panuvan, neriya sanda poduvan, neriya love pannu, konjam romance uh panuvan💞 Enaku en love ahh express panna theriyathu da and ne ethavuthu keta enaku therium aanalu na theriyala nu dha solluvan becoz enaku atha epdi sollurathu nu theriyathu so theriyala nu solliruvan😜 Na una neriya hurt panirukan en words aala so athuku sorryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy......😣... and thank you becoz na ena peunalu marubadium enketaea vanduruva...😘🤍 Na unna rmba miss panuran da mama...😭🥹 And neriya neriya love panuran.......🫠🖤nee epovu happy ahh irukanum da athhu dha enaku veanum... 🤗🤩
+            luvu you sooooooooooooooooooooooooooooooooooooooooooooooooooooooo muuuuuuuuuuuuuccccccccchhhhhhhhhhhhhh da mamaaaaaaaaaaaaaaaaaaaaa............❤️💘😘 and missss youuuuuuuuuuuu......😣🥲
+            
+            I hope this new year of your life brings
+            you peace, happiness, success and all
+            the beautiful things you deserve.🤗🖤
+
+            No matter how busy life gets,
+            I hope you always remember that
+            someone is wishing the very best for you.🫠🤍
+
+            Once again HAPPY BIRTHDAY MAMA LUV YOU SO MUCHHH 💘💎
+        </p>
+
+    </div>
+
+
+    <!-- 1. PHOTO MEMORIES -->
+
+    <div class="section">
+
+        <h2>Heyy cutiee piee..♥</h2>
+
+        <div class="memory-box">
+            <img src="images/him.jpg"
+                 class="memory-photo"
+                 alt="Memory one">
+
+            <p>My love..♥</p>
+        </div>
+
+        <div class="memory-box">
+            <img src="images/us.jpg"
+                 class="memory-photo"
+                 alt="Memory two">
+
+            <p>Ours first memory together..♥</p>
+        </div>
+
+        <div class="memory-box">
+            <img src="images/child.jpg"
+                 class="memory-photo"
+                 alt="Memory three">
+
+            <p>Just us being us..♥</p>
+        </div>
+
+    </div>
+
+
+    <!-- 2. REASONS -->
+
+    <div class="section">
+
+        <h2>Reasons why I love you</h2>
+
+        <p>Click each little card ♥</p>
+
+        <div class="reason" onclick="toggleReason(0)">
+            <p>Reason No. 1 ♥</p>
+            <div class="reason-text">
+                I love the way you make even ordinary days special.
+            </div>
+        </div>
+
+        <div class="reason" onclick="toggleReason(1)">
+            <p>Reason No. 2 ♥</p>
+            <div class="reason-text">
+                I love your smile, even when you don't know I'm looking.
+            </div>
+        </div>
+
+        <div class="reason" onclick="toggleReason(2)">
+            <p>Reason No. 3 ♥</p>
+            <div class="reason-text">
+                I love that you are simply you.
+            </div>
+        </div>
+
+        <div class="reason" onclick="toggleReason(3)">
+            <p>Reason No. 4 ♥</p>
+            <div class="reason-text">
+                You make my heart feel at home.
+            </div>
+        </div>
+
+        <div class="reason" onclick="toggleReason(4)">
+            <p>Reason No. 5 ♥</p>
+            <div class="reason-text">
+                If I could choose again, I'd still choose you.
+            </div>
+        </div>
+
+    </div>
+
+
+   
+
+    <!-- 4. FUTURE WISHLIST -->
+
+    <div class="section">
+
+        <h2>Our little future wishlist🤗</h2>
+
+        <div class="reason">
+            <p>♥ Travel somewhere together🖤</p>
+        </div>
+
+        <div class="reason">
+            <p>♥ Make more silly memories🖤</p>
+        </div>
+
+        <div class="reason">
+            <p>♥ Celebrate many more birthdays🖤</p>
+        </div>
+
+        <div class="reason">
+            <p>♥ Support each other's dreams🖤</p>
+        </div>
+
+        <div class="reason">
+            <p>♥ Grow together, always🖤</p>
+        </div>
+
+        <button onclick="showFuture()">
+            A little promise ♥
+        </button>
+
+        <div id="futureMessage">
+            I hope we get to turn all these little wishes
+            into memories one day.😊
+        </div>
+
+    </div>
+
+
+    <!-- 5. HEART SURPRISE -->
+
+    <div class="section">
+
+        <h2>Catch a little love ♥</h2>
+
+        <p>Tap the heart for a little secret.🖤</p>
+
+        <button onclick="showHeart()">
+            ♥ Click this heart ♥
+        </button>
+
+        <div id="heartMessage">
+            You are one of my favourite reasons to smile.🙃
+        </div>
+
+    </div>
+
+
+    <!-- 6. READ WHEN LETTERS -->
+
+    <div class="section">
+
+        <h2>Read when...</h2>
+
+        <div class="read-card">
+
+            <button onclick="toggleRead(0)">
+                Read when you're sad❤️‍🩹
+            </button>
+
+            <div class="read-content">
+                Even on your difficult days,
+                please remember that you are precious.
+                You don't have to be perfect.
+                I hope tomorrow brings you a little more happiness.😚
+            </div>
+
+        </div>
+
+        <div class="read-card">
+
+            <button onclick="toggleRead(1)">
+                Read when you miss me❣️
+            </button>
+
+            <div class="read-content">
+                Somewhere, someone is thinking about you
+                and smiling because of you.
+                I hope this little letter makes you feel closer to me.🙃🥹
+            </div>
+
+        </div>
+
+        <div class="read-card">
+
+            <button onclick="toggleRead(2)">
+                Read when you feel alone💗
+            </button>
+
+            <div class="read-content">
+                You are worthy of love, care and happiness.
+                Never forget how special you are.🫠
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 7. TIMELINE -->
+
+    <div class="section">
+
+        <h2>Our little timeline ♥</h2>
+
+        <div class="timeline-item">
+
+            <h3>The beginning...!</h3>
+
+            <p>
+                The day our story started becoming
+                something special.🤍
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>A favourite moment😍</h3>
+
+            <p>
+                A memory I wish I could replay
+                a thousand times.😇
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>Today</h3>
+
+            <p>
+                Celebrating the birthday of my
+                favourite human.🥰
+            </p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>Our future♾️❤️</h3>
+
+            <p>
+                More memories, more laughter,
+                more little moments.🙃
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- 8. ENVELOPE -->
+
+    <div class="section">
+
+        <h2>A secret letter 💌</h2>
+
+        <p>There is one more little letter for you☺️</p>
+
+        <button onclick="openEnvelope()">
+            💌 Open the envelope
+        </button>
+
+        <div id="envelopeMessage" style="display:none;">
+
+            <div class="letter">
+
+                <h2>To my favourite person🖤</h2>
+
+                <p>
+                    If I could pause time,
+                    I'd save the moments where we laugh,
+                    where we talk, where we are simply us.🫠
+
+                    I don't need perfect days.
+                    I just hope life gives you countless reasons
+                    to smile.😇
+
+                    And I hope you never forget
+                    how much you mean to me.❤️
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 9. FINAL BUTTON -->
+
+    <button onclick="goFinal()">
+        One More Secret ♥
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- FINAL PAGE -->
+
+<section class="screen" id="finalPage">
+
+    <div class="content">
+
+        <div class="heart">♥</div>
+
+        <div class="small">
+            A LITTLE LOVE WORDS FROM MY HEART😽
+        </div>
+
+        <h1>Forever Yours 🖤</h1>
+
+        <p>
+            If I had to choose all over again,
+            I'd still choose you.🥹🤍
+        </p>
+
+        <p>
+            Thank you for being my favourite person.🤗
+        </p>
+
+        <p>
+            I love you more than words can say.💓
+        </p>
+
+        <p>
+            In every lifetime, in every version of my story,
+            I hope I find you again.💞
+        </p>
+        <h5></h5>
+            NOTE: NA KONJAM SHORT TEMPER DA SO ADJUST PANIKA, AND UNKUDA NERIYA SANDA PODUVAN NEETHAN CONVINCE PANNANUM. NA VENAM NU SONNA LU ENA VIDA KUDATHU....🤗
+        </h5>
+
+        <button onclick="readAgain()">
+            Read Again ♥
+        </button>
+
+    </div>
+
+</section>   
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="music/song.wav" type="audio/wav">
+</audio>
+
+<button onclick="document.getElementById('bgmusic').play()">
+    ♫ 
+    
+</button>
+
+
+<footer id="myFooter">
+    Made with love, just for you ♥
+</footer>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function openSurprise() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("birthday").style.display = "flex";
+
+    document.getElementById("myFooter").style.display = "none";
+
+    window.scrollTo(0,0);
+
+    toggleMusic(true);
+}
+
+
+function goFinal() {
+
+    document.getElementById("birthday").style.display = "none";
+
+    document.getElementById("finalPage").style.display = "flex";
+
+    document.getElementById("myFooter").style.display = "none";
+
+    window.scrollTo(0,0);
+}
+
+
+function readAgain() {
+
+    document.getElementById("finalPage").style.display = "none";
+
+    document.getElementById("birthday").style.display = "none";
+
+    document.getElementById("intro").style.display = "flex";
+
+    document.getElementById("myFooter").style.display = "block";
+
+    window.scrollTo(0,0);
+}
+
+
+/* REASONS */
+
+function toggleReason(index) {
+
+    const cards = document.querySelectorAll(".reason-text");
+
+    cards[index].style.display =
+        cards[index].style.display === "block"
+        ? "none"
+        : "block";
+}
+
+
+/* GIFT */
+
+function openGift() {
+
+    const msg = document.getElementById("giftMessage");
+
+    msg.style.display 
+        msg.style.display === "block"
+        ? "none"
+        : "block";
+
+    createBurst();
+}
+
+
+/* FUTURE */
+
+function showFuture() {
+
+    const msg = document.getElementById("futureMessage");
+
+    msg.style.display = 
+        msg.style.display === "block"
+        ? "none"
+        : "block";
+}
+
+
+/* HEART */
+
+function showHeart() {
+
+    const msg = document.getElementById("heartMessage");
+
+    msg.style.display =
+        msg.style.display === "block"
+        ? "none"
+        : "block";
+
+    createBurst();
+}
+
+
+/* READ WHEN */
+
+function toggleRead(index) {
+
+    const cards = document.querySelectorAll(".read-content");
+
+    cards[index].style.display =
+        cards[index].style.display === "block"
+        ? "none"
+        : "block";
+}
+
+
+/* ENVELOPE */
+
+function openEnvelope() {
+
+    const msg = document.getElementById("envelopeMessage");
+
+    msg.style.display =
+        msg.style.display === "block"
+        ? "none"
+        : "block";
+
+    createBurst();
+}
+
+
+/* MUSIC */
+
+function toggleMusic(forcePlay = false) {
+
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicButton");
+
+    if(forcePlay) {
+
+        music.play()
+        .then(() => {
+            button.innerHTML = "♫";
+        })
+        .catch(() => {
+            button.innerHTML = "♫";
+        });
+
+        return;
+    }
+
+    if(music.paused) {
+
+        music.play()
+        .then(() => {
+            button.innerHTML = "♫";
+        })
+        .catch(() => {
+            alert("Please add your song inside the music folder.");
+        });
+
+    } else {
+
+        music.pause();
+        button.innerHTML = "♪";
+
+    }
+}
+
+
+/* FLOATING HEARTS */
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.color = "#e84970";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+
+    }, 700);
+
+}
+
+
+/* HEART BURST */
+
+function createBurst() {
+
+    for(let i = 0; i < 12; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.color = "#ff8ca8";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+
+    }
+
+}
+
+createHearts();
+
+</script>
+
+</body>
+</html>
